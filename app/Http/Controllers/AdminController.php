@@ -2,30 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Kunjungan;
 use App\Models\Tamu;
+use App\Models\Kunjungan;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class AdminController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | LOGIN ADMIN
-    |--------------------------------------------------------------------------
-    */
-
+    // Menampilkan halaman login
     public function login()
     {
+        if (session('admin_login') === true) {
+            return redirect()->route('admin.dashboard');
+        }
+
         return view('admin.login');
     }
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | PROSES LOGIN
-    |--------------------------------------------------------------------------
-    */
-
+    // Memproses login admin
     public function prosesLogin(Request $request)
     {
         $request->validate([
@@ -33,64 +27,39 @@ class AdminController extends Controller
             'password' => 'required',
         ]);
 
-        if (
-            $request->email === 'admin@dprd.go.id' &&
-            $request->password === 'admin123'
-        ) {
-            session([
-                'admin_login' => true,
-                'admin_email' => $request->email,
-            ]);
+        $email = 'admin@dprd.go.id';
+        $password = 'admin123';
 
-            return redirect()->route('admin.dashboard');
+        if (
+            $request->email === $email &&
+            $request->password === $password
+        ) {
+            $request->session()->regenerate();
+            $request->session()->put('admin_login', true);
+
+            return redirect()
+                ->route('admin.dashboard')
+                ->with('success', 'Berhasil login.');
         }
 
         return back()
-            ->withErrors([
-                'email' => 'Email atau password salah.',
-            ])
-            ->withInput();
+            ->with('error', 'Email atau password salah.')
+            ->withInput($request->only('email'));
     }
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | DASHBOARD ADMIN
-    |--------------------------------------------------------------------------
-    */
-
+    // Menampilkan dashboard
     public function dashboard()
     {
-        $hariIni = now()->format('Y-m-d');
-
-
-        // =========================
-        // DATA TAMU
-        // =========================
+        if (session('admin_login') !== true) {
+            return redirect()->route('admin.login');
+        }
 
         $totalTamu = Tamu::count();
 
         $totalTamuHariIni = Tamu::whereDate(
             'created_at',
-            $hariIni
+            today()
         )->count();
-
-
-        // =========================
-        // DATA KUNJUNGAN
-        // =========================
-
-        $totalKunjungan = Kunjungan::count();
-
-        $totalKunjunganHariIni = Kunjungan::whereDate(
-            'tanggal',
-            $hariIni
-        )->count();
-
-
-        // =========================
-        // STATUS KUNJUNGAN
-        // =========================
 
         $kunjunganTerdaftar = Kunjungan::where(
             'status',
@@ -102,57 +71,67 @@ class AdminController extends Controller
             'Terlaksana'
         )->count();
 
-
-        // Nama tambahan supaya cocok
-        // dengan tampilan dashboard
-
-        $totalTerdaftar = $kunjunganTerdaftar;
-
-        $totalTerlaksana = $kunjunganTerlaksana;
-
-
-        // =========================
-        // KUNJUNGAN TERBARU
-        // =========================
-
         $kunjunganTerbaru = Kunjungan::with('tamu')
             ->orderBy('tanggal', 'desc')
             ->orderBy('jam_registrasi', 'desc')
             ->take(5)
             ->get();
 
-
-        // =========================
-        // KIRIM DATA KE DASHBOARD
-        // =========================
-
         return view('admin.dashboard', compact(
             'totalTamu',
             'totalTamuHariIni',
-            'totalKunjungan',
-            'totalKunjunganHariIni',
             'kunjunganTerdaftar',
             'kunjunganTerlaksana',
-            'totalTerdaftar',
-            'totalTerlaksana',
             'kunjunganTerbaru'
         ));
     }
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | LOGOUT
-    |--------------------------------------------------------------------------
-    */
-
-    public function logout()
+    // Menampilkan rekap kunjungan
+    public function rekap()
     {
-        session()->forget([
-            'admin_login',
-            'admin_email',
-        ]);
+        if (session('admin_login') !== true) {
+            return redirect()->route('admin.login');
+        }
 
-        return redirect()->route('admin.login');
+        $kunjungans = Kunjungan::with('tamu')
+            ->orderBy('tanggal', 'desc')
+            ->orderBy('jam_registrasi', 'desc')
+            ->get();
+
+        return view('admin.rekap', compact('kunjungans'));
+    }
+
+    // Download rekap PDF
+    public function downloadRekapPdf()
+    {
+        if (session('admin_login') !== true) {
+            return redirect()->route('admin.login');
+        }
+
+        $kunjungans = Kunjungan::with('tamu')
+            ->orderBy('tanggal', 'desc')
+            ->orderBy('jam_registrasi', 'desc')
+            ->get();
+
+        $pdf = Pdf::loadView(
+            'admin.rekap-pdf',
+            compact('kunjungans')
+        )->setPaper('a4', 'landscape');
+
+        return $pdf->download(
+            'Rekap-Kunjungan-Tamu-DPRD-Kota-Bogor.pdf'
+        );
+    }
+
+    // Logout admin
+    public function logout(Request $request)
+    {
+        $request->session()->forget('admin_login');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()
+            ->route('admin.login')
+            ->with('success', 'Berhasil logout.');
     }
 }

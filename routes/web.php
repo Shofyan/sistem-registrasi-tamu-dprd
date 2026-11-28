@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -6,7 +7,6 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminTamuController;
 use App\Http\Controllers\AdminKunjunganController;
 use App\Http\Controllers\AdminDokumentasiController;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -49,6 +49,14 @@ Route::post('/admin/login', [AdminController::class, 'prosesLogin'])
 // Dashboard
 Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])
     ->name('admin.dashboard');
+
+// Halaman rekap seluruh kunjungan
+Route::get('/admin/rekap', [AdminController::class, 'rekap'])
+    ->name('admin.rekap');
+
+// Download rekap kunjungan PDF
+Route::get('/admin/rekap/pdf', [AdminController::class, 'downloadRekapPdf'])
+    ->name('admin.rekap.pdf');
 
 
 /*

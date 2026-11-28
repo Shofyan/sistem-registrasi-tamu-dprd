@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -36,18 +37,16 @@
             bottom: 0;
         }
 
-        .logo {
-            width: 56px;
-            height: 56px;
-            background: white;
-            color: #174b7a;
+        /* LOGO DPRD */
+        .logo-image {
+            width: 85px;
+            height: 85px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: bold;
-            margin: 0 auto 12px;
+            background: white;
+            object-fit: contain;
+            padding: 5px;
+            display: block;
+            margin: 0 auto 15px;
         }
 
         .sidebar-title {
@@ -271,8 +270,8 @@
             padding: 30px;
         }
 
-        @media(max-width: 800px) {
-
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
             .sidebar {
                 width: 210px;
             }
@@ -293,9 +292,12 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
-        <div class="logo">
-            DR
-        </div>
+        <!-- LOGO DPRD KOTA BOGOR -->
+        <img
+            src="{{ asset('images/logo-dprd.jfif') }}"
+            alt="Logo DPRD Kota Bogor"
+            class="logo-image"
+        >
 
         <div class="sidebar-title">
             DPRD Kota Bogor
@@ -357,7 +359,6 @@
 
     </aside>
 
-
     <!-- CONTENT -->
     <main class="content">
 
@@ -377,7 +378,6 @@
 
         </div>
 
-
         <!-- PESAN BERHASIL -->
         @if(session('success'))
 
@@ -386,7 +386,6 @@
             </div>
 
         @endif
-
 
         <!-- ERROR -->
         @if($errors->any())
@@ -402,7 +401,6 @@
             </div>
 
         @endif
-
 
         <!-- FORM UPLOAD -->
         <div class="card">
@@ -449,7 +447,6 @@
 
                 </div>
 
-
                 <div class="form-group">
 
                     <label>
@@ -469,7 +466,6 @@
 
                 </div>
 
-
                 <div class="form-group">
 
                     <label>
@@ -483,7 +479,6 @@
 
                 </div>
 
-
                 <button type="submit" class="btn">
                     + Upload Dokumentasi
                 </button>
@@ -491,7 +486,6 @@
             </form>
 
         </div>
-
 
         <!-- DAFTAR DOKUMENTASI -->
         <div class="card">
@@ -509,7 +503,7 @@
                         <div class="photo-card">
 
                             <img
-                                src="{{ asset('storage/' . $dokumentasi->foto) }}"
+                                src="{{ $dokumentasi->foto_url }}"
                                 alt="Dokumentasi"
                             >
 
@@ -542,7 +536,6 @@
                                     {{ $dokumentasi->created_at->format('d-m-Y H:i') }}
                                 </small>
 
-
                                 <form
                                     action="{{ route('admin.dokumentasi.hapus', $dokumentasi->id) }}"
                                     method="POST"
@@ -573,9 +566,7 @@
             @else
 
                 <div class="empty">
-
                     Belum ada dokumentasi yang diupload.
-
                 </div>
 
             @endif

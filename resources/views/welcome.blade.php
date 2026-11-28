@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -34,17 +35,14 @@
             gap: 12px;
         }
 
-        .logo {
+        /* LOGO DPRD */
+        .logo-image {
             width: 45px;
             height: 45px;
             border-radius: 50%;
-            background: #123c69;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 14px;
+            object-fit: contain;
+            background: white;
+            display: block;
         }
 
         .brand-text h3 {
@@ -271,15 +269,20 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="brand">
-            <div class="logo">DPRD</div>
+
+            <img
+                src="{{ asset('images/logo-dprd.jfif') }}"
+                alt="Logo DPRD Kota Bogor"
+                class="logo-image"
+            >
 
             <div class="brand-text">
                 <h3>DPRD Kota Bogor</h3>
                 <p>Registrasi Kunjungan Tamu</p>
             </div>
+
         </div>
     </nav>
-
 
     <!-- HERO -->
     <section class="hero">
@@ -330,7 +333,6 @@
 
             </div>
 
-
             <!-- RIGHT CARD -->
             <div class="card">
 
@@ -348,7 +350,6 @@
                     </p>
 
                 </div>
-
 
                 <div class="steps">
 

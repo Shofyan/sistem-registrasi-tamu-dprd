@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -8,7 +9,6 @@
     <title>Data Tamu - DPRD Kota Bogor</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -27,7 +27,6 @@
         }
 
         /* SIDEBAR */
-
         .sidebar {
             width: 250px;
             background: #123f6d;
@@ -46,23 +45,21 @@
             margin-bottom: 25px;
         }
 
-        .logo-circle {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
+        /* LOGO DPRD BULAT */
+        .logo-image {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
             background: white;
-            color: #123f6d;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: auto;
-            font-size: 20px;
-            font-weight: bold;
+            padding: 5px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 14px;
         }
 
         .logo h2 {
             font-size: 18px;
-            margin-top: 12px;
+            margin-top: 8px;
         }
 
         .logo p {
@@ -105,7 +102,6 @@
         }
 
         /* CONTENT */
-
         .content {
             margin-left: 250px;
             width: calc(100% - 250px);
@@ -139,7 +135,6 @@
         }
 
         /* TABLE CARD */
-
         .table-card {
             background: white;
             border-radius: 14px;
@@ -162,6 +157,11 @@
         .total {
             color: #718096;
             font-size: 13px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
         }
 
         table {
@@ -205,7 +205,6 @@
         }
 
         @media (max-width: 900px) {
-
             .sidebar {
                 width: 210px;
             }
@@ -223,9 +222,7 @@
             table {
                 min-width: 750px;
             }
-
         }
-
     </style>
 
 </head>
@@ -235,14 +232,15 @@
 <div class="layout">
 
     <!-- SIDEBAR -->
-
     <aside class="sidebar">
 
         <div class="logo">
 
-            <div class="logo-circle">
-                DR
-            </div>
+            <img
+                src="{{ asset('images/logo-dprd.jfif') }}"
+                alt="Logo DPRD Kota Bogor"
+                class="logo-image"
+            >
 
             <h2>DPRD Kota Bogor</h2>
 
@@ -250,11 +248,9 @@
 
         </div>
 
-
         <div class="menu-title">
             Menu Utama
         </div>
-
 
         <div class="menu">
 
@@ -276,11 +272,9 @@
 
         </div>
 
-
         <div class="menu-title">
             Sistem
         </div>
-
 
         <div class="menu">
 
@@ -296,11 +290,8 @@
 
     </aside>
 
-
     <!-- CONTENT -->
-
     <main class="content">
-
 
         <div class="topbar">
 
@@ -314,13 +305,11 @@
 
             </div>
 
-
             <div class="admin-info">
                 Admin DPRD
             </div>
 
         </div>
-
 
         <div class="table-card">
 
@@ -331,86 +320,74 @@
                 </h2>
 
                 <div class="total">
-
                     Total:
-                    <strong>{{ $tamu->count() }}</strong>
+                    <strong>{{ $tamus->count() }}</strong>
                     tamu
-
                 </div>
 
             </div>
 
+            @if($tamus->count() > 0)
 
-            @if($tamu->count() > 0)
+                <div class="table-wrapper">
 
-                <table>
+                    <table>
 
-                    <thead>
-
-                        <tr>
-
-                            <th>No</th>
-
-                            <th>Nama Lengkap</th>
-
-                            <th>No. HP</th>
-
-                            <th>Instansi</th>
-
-                            <th>Alamat</th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        @foreach($tamu as $item)
-
+                        <thead>
                             <tr>
-
-                                <td class="number">
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td class="name">
-                                    {{ $item->nama }}
-                                </td>
-
-                                <td>
-                                    {{ $item->no_hp }}
-                                </td>
-
-                                <td>
-                                    {{ $item->instansi }}
-                                </td>
-
-                                <td>
-                                    {{ $item->alamat ?: '-' }}
-                                </td>
-
+                                <th>No</th>
+                                <th>Nama Lengkap</th>
+                                <th>No. HP</th>
+                                <th>Instansi</th>
+                                <th>Alamat</th>
                             </tr>
+                        </thead>
 
-                        @endforeach
+                        <tbody>
 
-                    </tbody>
+                            @foreach($tamus as $item)
 
-                </table>
+                                <tr>
+
+                                    <td class="number">
+                                        {{ $loop->iteration }}
+                                    </td>
+
+                                    <td class="name">
+                                        {{ $item->nama }}
+                                    </td>
+
+                                    <td>
+                                        {{ $item->no_hp }}
+                                    </td>
+
+                                    <td>
+                                        {{ $item->instansi }}
+                                    </td>
+
+                                    <td>
+                                        {{ $item->alamat ?: '-' }}
+                                    </td>
+
+                                </tr>
+
+                            @endforeach
+
+                        </tbody>
+
+                    </table>
+
+                </div>
 
             @else
 
                 <div class="empty">
-
                     Belum ada data tamu.
-
                 </div>
 
             @endif
 
-
         </div>
-
 
     </main>
 

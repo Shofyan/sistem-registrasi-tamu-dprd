@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,18 +38,15 @@
             left: 0;
         }
 
-        .logo {
-            width: 56px;
-            height: 56px;
+        .logo-image {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
             background: white;
-            color: #174b7a;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: bold;
-            margin: 0 auto 10px;
+            padding: 5px;
+            display: block;
+            margin: 0 auto 12px;
         }
 
         .sidebar h2 {
@@ -275,9 +274,11 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
-        <div class="logo">
-            DR
-        </div>
+        <img
+            src="{{ asset('images/logo-dprd.jfif') }}"
+            alt="Logo DPRD Kota Bogor"
+            class="logo-image"
+        >
 
         <h2>DPRD Kota Bogor</h2>
 
@@ -305,7 +306,6 @@
                 Dokumentasi
             </a>
 
-
             <div class="menu-title">
                 SISTEM
             </div>
@@ -323,7 +323,6 @@
         </div>
 
     </aside>
-
 
     <!-- CONTENT -->
     <main class="content">
@@ -344,26 +343,17 @@
 
         </div>
 
-
         @if(session('success'))
-
             <div class="alert">
                 {{ session('success') }}
             </div>
-
         @endif
-
 
         <div class="box">
 
             <div class="box-header">
-
-                <h2>
-                    Daftar Kunjungan
-                </h2>
-
+                <h2>Daftar Kunjungan</h2>
             </div>
-
 
             <!-- FILTER -->
             <form method="GET"
@@ -419,38 +409,24 @@
 
             </form>
 
-
             <!-- TABLE -->
             <div class="table-wrapper">
 
                 <table>
 
                     <thead>
-
                         <tr>
-
                             <th>No</th>
-
                             <th>Nama Tamu</th>
-
                             <th>Instansi</th>
-
                             <th>Tanggal</th>
-
                             <th>Jam</th>
-
                             <th>Tujuan</th>
-
                             <th>Pihak Ditemui</th>
-
                             <th>Status</th>
-
                             <th>Aksi</th>
-
                         </tr>
-
                     </thead>
-
 
                     <tbody>
 
@@ -516,7 +492,6 @@
                                         >
 
                                             @csrf
-
                                             @method('PUT')
 
                                             <input
@@ -549,11 +524,9 @@
                         @empty
 
                             <tr>
-
                                 <td colspan="9" class="empty">
                                     Belum ada data kunjungan.
                                 </td>
-
                             </tr>
 
                         @endforelse

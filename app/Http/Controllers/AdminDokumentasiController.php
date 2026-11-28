@@ -23,6 +23,12 @@ class AdminDokumentasiController extends Controller
             ->latest()
             ->get();
 
+        // Menampilkan foto dari penyimpanan lokal
+        foreach ($dokumentasis as $dokumentasi) {
+            $dokumentasi->foto_url = Storage::disk('public')
+                ->url($dokumentasi->foto);
+        }
+
         return view('admin.dokumentasi', compact(
             'kunjungans',
             'dokumentasis'
@@ -47,21 +53,36 @@ class AdminDokumentasiController extends Controller
             'foto.max' => 'Ukuran foto maksimal 5 MB.',
         ]);
 
-        // Simpan foto ke storage/app/public/dokumentasi
+        // Upload foto ke penyimpanan lokal
         $path = $request->file('foto')->store(
             'dokumentasi',
             'public'
         );
 
-        Dokumentasi::create([
-            'kunjungan_id' => $request->kunjungan_id,
-            'foto' => $path,
-            'keterangan' => $request->keterangan,
-        ]);
+        if (!$path) {
+            return back()->with(
+                'error',
+                'Foto gagal diupload.'
+            );
+        }
+
+        try {
+            // Menyimpan informasi foto ke database
+            Dokumentasi::create([
+                'kunjungan_id' => $request->kunjungan_id,
+                'foto' => $path,
+                'keterangan' => $request->keterangan,
+            ]);
+        } catch (\Throwable $e) {
+            // Menghapus foto jika penyimpanan database gagal
+            Storage::disk('public')->delete($path);
+
+            throw $e;
+        }
 
         return redirect()
             ->route('admin.dokumentasi')
-            ->with('success', 'Foto dokumentasi berhasil ditambahkan.');
+            ->with('success', 'Foto dokumentasi berhasil diupload.');
     }
 
     /**
@@ -71,11 +92,12 @@ class AdminDokumentasiController extends Controller
     {
         $dokumentasi = Dokumentasi::findOrFail($id);
 
-        // Hapus file foto dari storage
-        if ($dokumentasi->foto && Storage::disk('public')->exists($dokumentasi->foto)) {
+        // Menghapus foto dari penyimpanan lokal
+        if ($dokumentasi->foto) {
             Storage::disk('public')->delete($dokumentasi->foto);
         }
 
+        // Menghapus data dokumentasi dari database
         $dokumentasi->delete();
 
         return redirect()

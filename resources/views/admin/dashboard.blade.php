@@ -1,6 +1,6 @@
+
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,6 @@
     <title>Dashboard Admin - DPRD Kota Bogor</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -27,7 +26,6 @@
         }
 
         /* SIDEBAR */
-
         .sidebar {
             width: 250px;
             background: #123f6d;
@@ -37,6 +35,7 @@
             left: 0;
             top: 0;
             bottom: 0;
+            overflow-y: auto;
         }
 
         .logo {
@@ -46,23 +45,21 @@
             margin-bottom: 25px;
         }
 
-        .logo-circle {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
+        /* LOGO BULAT */
+        .logo-image {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
             background: white;
-            color: #123f6d;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: auto;
-            font-size: 20px;
-            font-weight: bold;
+            padding: 5px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 14px;
         }
 
         .logo h2 {
             font-size: 18px;
-            margin-top: 12px;
+            margin-top: 8px;
         }
 
         .logo p {
@@ -86,6 +83,7 @@
             border-radius: 8px;
             margin-bottom: 6px;
             font-size: 14px;
+            transition: 0.2s;
         }
 
         .menu a:hover {
@@ -105,7 +103,6 @@
         }
 
         /* CONTENT */
-
         .content {
             margin-left: 250px;
             width: calc(100% - 250px);
@@ -139,7 +136,6 @@
         }
 
         /* CARDS */
-
         .cards {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -153,6 +149,12 @@
             padding: 22px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             border: 1px solid #edf1f5;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.08);
         }
 
         .card-title {
@@ -173,8 +175,39 @@
             margin-top: 8px;
         }
 
-        /* SECTION */
+        /* TOMBOL REKAP */
+        .rekap-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
 
+        .rekap-btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .rekap-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .btn-rekap {
+            background: #123f6d;
+        }
+
+        .btn-pdf {
+            background: #b42318;
+        }
+
+        /* SECTION */
         .section {
             background: white;
             border-radius: 14px;
@@ -200,7 +233,15 @@
             font-size: 13px;
         }
 
+        .section-header a:hover {
+            text-decoration: underline;
+        }
+
         /* TABLE */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
 
         table {
             width: 100%;
@@ -220,6 +261,10 @@
             border-bottom: 1px solid #edf1f5;
             font-size: 13px;
             color: #384b60;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
         }
 
         .status {
@@ -247,17 +292,13 @@
         }
 
         /* RESPONSIVE */
-
         @media (max-width: 1000px) {
-
             .cards {
                 grid-template-columns: repeat(2, 1fr);
             }
-
         }
 
         @media (max-width: 700px) {
-
             .sidebar {
                 width: 210px;
             }
@@ -284,15 +325,8 @@
             table {
                 min-width: 700px;
             }
-
-            .section {
-                overflow-x: auto;
-            }
-
         }
-
     </style>
-
 </head>
 
 <body>
@@ -300,26 +334,24 @@
 <div class="layout">
 
     <!-- SIDEBAR -->
-
     <aside class="sidebar">
 
         <div class="logo">
 
-            <div class="logo-circle">
-                DR
-            </div>
+            <img
+                src="{{ asset('images/logo-dprd.jfif') }}"
+                alt="Logo DPRD Kota Bogor"
+                class="logo-image"
+            >
 
             <h2>DPRD Kota Bogor</h2>
-
             <p>Sistem Registrasi Tamu</p>
 
         </div>
 
-
         <div class="menu-title">
             Menu Utama
         </div>
-
 
         <div class="menu">
 
@@ -341,11 +373,9 @@
 
         </div>
 
-
         <div class="menu-title">
             Sistem
         </div>
-
 
         <div class="menu">
 
@@ -361,237 +391,145 @@
 
     </aside>
 
-
     <!-- CONTENT -->
-
     <main class="content">
-
-
-        <!-- TOPBAR -->
 
         <div class="topbar">
 
             <div>
-
                 <h1>Dashboard</h1>
 
                 <p>
                     Selamat datang di Sistem Registrasi Tamu DPRD Kota Bogor.
                 </p>
-
             </div>
-
 
             <div class="admin-info">
-
                 Admin DPRD
-
             </div>
 
         </div>
-
-
 
         <!-- STATISTIK -->
-
         <div class="cards">
 
-
-            <!-- TOTAL TAMU -->
-
             <div class="card">
-
-                <div class="card-title">
-                    Total Tamu
-                </div>
-
-                <div class="card-number">
-                    {{ $totalTamu }}
-                </div>
-
-                <div class="card-description">
-                    Seluruh tamu yang terdaftar
-                </div>
-
+                <div class="card-title">Total Tamu</div>
+                <div class="card-number">{{ $totalTamu }}</div>
+                <div class="card-description">Seluruh tamu yang terdaftar</div>
             </div>
 
-
-            <!-- TAMU HARI INI -->
-
             <div class="card">
-
-                <div class="card-title">
-                    Tamu Hari Ini
-                </div>
-
-                <div class="card-number">
-                    {{ $totalTamuHariIni }}
-                </div>
-
-                <div class="card-description">
-                    Kunjungan hari ini
-                </div>
-
+                <div class="card-title">Tamu Hari Ini</div>
+                <div class="card-number">{{ $totalTamuHariIni }}</div>
+                <div class="card-description">Kunjungan hari ini</div>
             </div>
 
-
-            <!-- TERDAFTAR -->
-
             <div class="card">
-
-                <div class="card-title">
-                    Masih Terdaftar
-                </div>
-
-                <div class="card-number">
-                    {{ $kunjunganTerdaftar }}
-                </div>
-
-                <div class="card-description">
-                    Belum ditandai terlaksana
-                </div>
-
+                <div class="card-title">Masih Terdaftar</div>
+                <div class="card-number">{{ $kunjunganTerdaftar }}</div>
+                <div class="card-description">Belum ditandai terlaksana</div>
             </div>
 
-
-            <!-- TERLAKSANA -->
-
             <div class="card">
-
-                <div class="card-title">
-                    Kunjungan Terlaksana
-                </div>
-
-                <div class="card-number">
-                    {{ $kunjunganTerlaksana }}
-                </div>
-
-                <div class="card-description">
-                    Kunjungan yang sudah selesai
-                </div>
-
+                <div class="card-title">Kunjungan Terlaksana</div>
+                <div class="card-number">{{ $kunjunganTerlaksana }}</div>
+                <div class="card-description">Kunjungan yang sudah selesai</div>
             </div>
-
 
         </div>
 
+        <!-- FITUR REKAP KUNJUNGAN -->
+        <div class="rekap-actions">
 
+            <a href="{{ route('admin.rekap') }}"
+               class="rekap-btn btn-rekap">
+                Lihat Rekap Kunjungan
+            </a>
+
+            <a href="{{ route('admin.rekap.pdf') }}"
+               class="rekap-btn btn-pdf">
+                Download Rekap PDF
+            </a>
+
+        </div>
 
         <!-- KUNJUNGAN TERBARU -->
-
         <div class="section">
 
             <div class="section-header">
-
-                <h2>
-                    Kunjungan Terbaru
-                </h2>
+                <h2>Kunjungan Terbaru</h2>
 
                 <a href="{{ route('admin.kunjungan') }}">
                     Lihat Semua
                 </a>
-
             </div>
-
 
             @if($kunjunganTerbaru->count() > 0)
 
-                <table>
+                <div class="table-wrapper">
 
-                    <thead>
-
-                        <tr>
-
-                            <th>
-                                Nama Tamu
-                            </th>
-
-                            <th>
-                                Instansi
-                            </th>
-
-                            <th>
-                                Tanggal
-                            </th>
-
-                            <th>
-                                Tujuan
-                            </th>
-
-                            <th>
-                                Status
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        @foreach($kunjunganTerbaru as $kunjungan)
-
+                    <table>
+                        <thead>
                             <tr>
-
-                                <td>
-                                    {{ $kunjungan->tamu->nama ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $kunjungan->tamu->instansi ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ \Carbon\Carbon::parse($kunjungan->tanggal)->format('d-m-Y') }}
-                                </td>
-
-                                <td>
-                                    {{ $kunjungan->tujuan }}
-                                </td>
-
-                                <td>
-
-                                    @if($kunjungan->status == 'Terlaksana')
-
-                                        <span class="status terlaksana">
-                                            Terlaksana
-                                        </span>
-
-                                    @else
-
-                                        <span class="status terdaftar">
-                                            Terdaftar
-                                        </span>
-
-                                    @endif
-
-                                </td>
-
+                                <th>Nama Tamu</th>
+                                <th>Instansi</th>
+                                <th>Tanggal</th>
+                                <th>Tujuan</th>
+                                <th>Status</th>
                             </tr>
+                        </thead>
 
-                        @endforeach
+                        <tbody>
+                            @foreach($kunjunganTerbaru as $kunjungan)
+                                <tr>
+                                    <td>
+                                        {{ $kunjungan->tamu->nama ?? '-' }}
+                                    </td>
 
-                    </tbody>
+                                    <td>
+                                        {{ $kunjungan->tamu->instansi ?? '-' }}
+                                    </td>
 
-                </table>
+                                    <td>
+                                        {{ \Carbon\Carbon::parse($kunjungan->tanggal)->format('d-m-Y') }}
+                                    </td>
+
+                                    <td>
+                                        {{ $kunjungan->tujuan ?? '-' }}
+                                    </td>
+
+                                    <td>
+                                        @if($kunjungan->status == 'Terlaksana')
+                                            <span class="status terlaksana">
+                                                Terlaksana
+                                            </span>
+                                        @else
+                                            <span class="status terdaftar">
+                                                {{ $kunjungan->status ?? 'Terdaftar' }}
+                                            </span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+
+                </div>
 
             @else
 
                 <div class="empty">
-
                     Belum ada data kunjungan.
-
                 </div>
 
             @endif
 
         </div>
 
-
-</main>
+    </main>
 
 </div>
 
 </body>
-
 </html>
