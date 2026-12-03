@@ -351,7 +351,7 @@
     <div class="header">
 
         <img
-            src="{{ asset('images/logo-dprd.png') }}"
+            src="{{ asset('images/logo-dprd.jfif') }}"
             alt="Logo DPRD Kota Bogor"
         >
 

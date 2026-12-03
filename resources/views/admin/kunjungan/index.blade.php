@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -41,12 +42,9 @@
             height: 56px;
             border-radius: 50%;
             background: white;
-            color: #174878;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 20px;
+            object-fit: contain;
+            padding: 4px;
+            display: block;
             margin: 0 auto 15px;
         }
 
@@ -301,7 +299,12 @@
 
     <aside class="sidebar">
 
-        <div class="logo">DR</div>
+        <!-- LOGO DPRD -->
+        <img
+            src="{{ asset('images/logo-dprd.jfif') }}"
+            alt="Logo DPRD Kota Bogor"
+            class="logo"
+        >
 
         <h2>DPRD Kota Bogor</h2>
 
@@ -349,7 +352,6 @@
 
     </aside>
 
-
     <main class="content">
 
         <div class="top">
@@ -367,7 +369,6 @@
             </div>
 
         </div>
-
 
         <div class="card">
 
@@ -418,7 +419,6 @@
 
             </div>
 
-
             @if(session('success'))
 
                 <div class="alert">
@@ -427,13 +427,11 @@
 
             @endif
 
-
             <div class="table-wrapper">
 
                 <table>
 
                     <thead>
-
                         <tr>
                             <th>No</th>
                             <th>Tamu</th>
@@ -444,7 +442,6 @@
                             <th>Status</th>
                             <th>Aksi</th>
                         </tr>
-
                     </thead>
 
                     <tbody>
@@ -458,7 +455,6 @@
                             </td>
 
                             <td>
-
                                 <div class="name">
                                     {{ $kunjungan->tamu->nama }}
                                 </div>
@@ -466,7 +462,6 @@
                                 <div class="small">
                                     {{ $kunjungan->tamu->instansi }}
                                 </div>
-
                             </td>
 
                             <td>
@@ -540,11 +535,9 @@
                     @empty
 
                         <tr>
-
                             <td colspan="8" class="empty">
                                 Belum ada data kunjungan.
                             </td>
-
                         </tr>
 
                     @endforelse
@@ -556,7 +549,6 @@
             </div>
 
         </div>
-
 
         <a href="{{ route('admin.dashboard') }}" class="back">
             ← Kembali ke Dashboard

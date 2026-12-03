@@ -1,10 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrasi Tamu - DPRD Kota Bogor</title>
+
+    @php
+        // URL QR dibuat otomatis dari host yang sedang dibuka di browser.
+        $host = request()->getHost();
+
+        // Kalau dibuka lewat localhost, pakai IP LAN dari .env (LAN_IP)
+        if (in_array($host, ['localhost', '127.0.0.1'])) {
+            $host = env('LAN_IP', gethostbyname(gethostname()));
+        }
+
+        $port   = request()->getPort();
+        $qrUrl  = request()->getScheme() . '://' . trim($host) . ($port ? ':' . $port : '') . '/registrasi';
+    @endphp
 
     <style>
         * {
@@ -24,7 +36,6 @@
             background: white;
             display: flex;
             align-items: center;
-            justify-content: space-between;
             padding: 0 8%;
             border-bottom: 1px solid #e5e7eb;
         }
@@ -35,14 +46,12 @@
             gap: 12px;
         }
 
-        /* LOGO DPRD */
         .logo-image {
             width: 45px;
             height: 45px;
             border-radius: 50%;
             object-fit: contain;
             background: white;
-            display: block;
         }
 
         .brand-text h3 {
@@ -166,16 +175,23 @@
         }
 
         .card-icon {
-            width: 75px;
-            height: 75px;
+            width: 210px;
+            height: 210px;
             margin: auto;
-            background: #eaf2f9;
-            border-radius: 20px;
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 35px;
-            color: #123c69;
+            padding: 8px;
+        }
+
+        .card-icon img {
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+            display: block;
         }
 
         .card h2 {
@@ -219,6 +235,13 @@
         .step p {
             font-size: 13px;
             color: #555;
+        }
+
+        .qr-note {
+            text-align: center;
+            color: #718096;
+            font-size: 11px;
+            margin-top: 12px;
         }
 
         .admin-link {
@@ -289,7 +312,7 @@
 
         <div class="hero-container">
 
-            <!-- LEFT -->
+            <!-- BAGIAN KIRI -->
             <div>
 
                 <div class="badge">
@@ -307,7 +330,7 @@
                     dilakukan secara mudah dan cepat melalui perangkat Anda.
                 </p>
 
-                <a href="/registrasi" class="button">
+                <a href="{{ url('/registrasi') }}" class="button">
                     Mulai Registrasi →
                 </a>
 
@@ -333,21 +356,31 @@
 
             </div>
 
-            <!-- RIGHT CARD -->
+            <!-- BAGIAN KANAN -->
             <div class="card">
 
                 <div class="card-header">
 
                     <div class="card-icon">
-                        QR
+
+                        <!-- QR CODE MENUJU FORM REGISTRASI -->
+                        <img
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data={{ urlencode($qrUrl) }}"
+                            alt="QR Code Registrasi Tamu DPRD Kota Bogor"
+                        >
+
                     </div>
 
                     <h2>Registrasi Kunjungan</h2>
 
                     <p>
-                        Scan QR Code yang tersedia untuk
-                        melakukan registrasi sebagai tamu.
+                        Scan QR Code berikut untuk langsung membuka
+                        halaman formulir registrasi tamu.
                     </p>
+
+                    <div class="qr-note">
+                        Scan menggunakan kamera HP Anda
+                    </div>
 
                 </div>
 
@@ -376,7 +409,7 @@
                 </div>
 
                 <div class="admin-link">
-                    <a href="/admin/login">
+                    <a href="{{ url('/admin/login') }}">
                         Akses Petugas / Admin →
                     </a>
                 </div>

@@ -14,12 +14,12 @@ return new class extends Migration
     public function up()
     {
         Schema::create('tamus', function (Blueprint $table) {
-        $table->id();
-        $table->string('nama');
-        $table->string('no_hp');
-        $table->string('instansi');
-        $table->text('alamat')->nullable();
-        $table->timestamps();
+            $table->id();
+            $table->string('nama');
+            $table->string('no_hp');
+            $table->string('instansi');
+            $table->text('alamat')->nullable();
+            $table->timestamps();
         });
     }
 
