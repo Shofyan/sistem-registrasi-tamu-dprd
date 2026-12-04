@@ -113,4 +113,14 @@
 }
 .app-ui .sidebar-title, .app-ui .sidebar-subtitle { text-align: center; }
 .app-ui .sidebar-subtitle { margin-top: 5px; }
-.app-ui .sidebar .menu-title { margin: 0 12px 10px; }
+.app-ui .sidebar .menu-title,
+.app-ui .sidebar .menu-label {
+    margin: 0 12px 10px;
+    font-size: var(--text-small);
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: normal;
+    opacity: 1;
+    color: var(--menu-muted);
+}
