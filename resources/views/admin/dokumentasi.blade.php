@@ -15,7 +15,7 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
+
             background: #f4f7fb;
             color: #123f70;
         }
@@ -52,13 +52,13 @@
 
         .sidebar-title {
             text-align: center;
-            font-size: 18px;
+
             font-weight: bold;
         }
 
         .sidebar-subtitle {
             text-align: center;
-            font-size: 12px;
+
             margin-top: 5px;
         }
 
@@ -68,7 +68,7 @@
         }
 
         .menu-title {
-            font-size: 11px;
+
             color: #cbdbea;
             margin: 0 12px 10px;
             text-transform: uppercase;
@@ -81,7 +81,7 @@
             padding: 12px 14px;
             border-radius: 8px;
             margin-bottom: 5px;
-            font-size: 14px;
+
         }
 
         .menu a:hover {
@@ -115,13 +115,13 @@
         }
 
         .header h1 {
-            font-size: 30px;
+
             margin-bottom: 7px;
         }
 
         .header p {
             color: #6c7f95;
-            font-size: 14px;
+
         }
 
         .admin-badge {
@@ -129,7 +129,7 @@
             padding: 12px 20px;
             border-radius: 10px;
             box-shadow: 0 4px 15px rgba(0,0,0,.05);
-            font-size: 14px;
+
         }
 
         /* CARD */
@@ -142,7 +142,7 @@
         }
 
         .card h2 {
-            font-size: 20px;
+
             margin-bottom: 20px;
         }
 
@@ -171,7 +171,7 @@
         .form-group label {
             display: block;
             margin-bottom: 8px;
-            font-size: 14px;
+
             font-weight: bold;
         }
 
@@ -182,7 +182,7 @@
             border: 1px solid #d6dfeb;
             border-radius: 8px;
             padding: 12px;
-            font-size: 14px;
+
             outline: none;
         }
 
@@ -204,7 +204,7 @@
             padding: 12px 22px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 14px;
+
             font-weight: bold;
         }
 
@@ -238,12 +238,12 @@
         }
 
         .photo-info h3 {
-            font-size: 15px;
+
             margin-bottom: 7px;
         }
 
         .photo-info p {
-            font-size: 13px;
+
             color: #6c7f95;
             line-height: 1.5;
             margin-bottom: 12px;
@@ -262,7 +262,7 @@
             padding: 8px 12px;
             border-radius: 6px;
             cursor: pointer;
-            font-size: 12px;
+
         }
 
         .empty {
@@ -284,7 +284,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=4">
 </head>
 
 <body class="app-ui">

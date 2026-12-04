@@ -13,7 +13,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+
         }
 
         body {
@@ -52,18 +52,18 @@
 
         .sidebar h2 {
             text-align: center;
-            font-size: 19px;
+
             margin-bottom: 6px;
         }
 
         .sidebar p {
             text-align: center;
-            font-size: 12px;
+
             margin-bottom: 25px;
         }
 
         .menu-title {
-            font-size: 11px;
+
             margin: 20px 12px 10px;
             color: #c9dbee;
         }
@@ -75,7 +75,7 @@
             color: white;
             text-decoration: none;
             border-radius: 8px;
-            font-size: 14px;
+
         }
 
         .menu a:hover {
@@ -109,14 +109,14 @@
         }
 
         .header h1 {
-            font-size: 30px;
+
             color: #123f6d;
             margin-bottom: 5px;
         }
 
         .header p {
             color: #66809c;
-            font-size: 14px;
+
         }
 
         .admin-badge {
@@ -124,7 +124,7 @@
             padding: 12px 18px;
             border-radius: 10px;
             box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            font-size: 13px;
+
         }
 
         /* CARD */
@@ -143,7 +143,7 @@
         }
 
         .box-header h2 {
-            font-size: 20px;
+
         }
 
         /* FILTER */
@@ -160,7 +160,7 @@
             border: 1px solid #d5dfeb;
             border-radius: 8px;
             outline: none;
-            font-size: 13px;
+
         }
 
         .filter input {
@@ -201,13 +201,13 @@
             color: #31577d;
             padding: 14px 12px;
             text-align: left;
-            font-size: 12px;
+
         }
 
         td {
             padding: 15px 12px;
             border-bottom: 1px solid #e6ebf0;
-            font-size: 13px;
+
             color: #244c70;
         }
 
@@ -215,7 +215,7 @@
             display: inline-block;
             padding: 6px 10px;
             border-radius: 20px;
-            font-size: 11px;
+
             font-weight: bold;
         }
 
@@ -236,7 +236,7 @@
             border-radius: 7px;
             border: none;
             cursor: pointer;
-            font-size: 11px;
+
         }
 
         .empty {
@@ -251,7 +251,7 @@
             padding: 12px 15px;
             border-radius: 8px;
             margin-bottom: 20px;
-            font-size: 13px;
+
         }
 
         @media (max-width: 900px) {
@@ -266,7 +266,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=4">
 </head>
 
 <body class="app-ui">

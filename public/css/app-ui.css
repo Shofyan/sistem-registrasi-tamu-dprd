@@ -84,3 +84,25 @@
 }
 .app-ui .sidebar .menu-title,
 .app-ui .sidebar .menu-label { color: var(--menu-muted); }
+
+/* Peran teks yang dipakai halaman Dokumentasi dan Data Kunjungan. */
+.app-ui .sidebar-title { font-size: 18px; line-height: 1.35; font-weight: 700; }
+.app-ui .sidebar-subtitle { font-size: var(--text-small); line-height: 1.5; }
+.app-ui .admin-badge, .app-ui .admin,
+.app-ui .alert, .app-ui .error, .app-ui .success {
+    font-size: var(--text-base);
+    line-height: 1.5;
+}
+.app-ui .content h1 { font-size: var(--text-title); font-weight: 700; line-height: 1.25; }
+.app-ui .content h2 { font-size: var(--text-section); font-weight: 700; line-height: 1.35; }
+.app-ui .content h3 { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.app-ui .content label, .app-ui .content th { font-weight: 700; }
+.app-ui .content button, .app-ui .content .btn { font-weight: 700; }
+.app-ui .status, .app-ui .small { font-size: var(--text-small); line-height: 1.5; }
+@media (max-width: 650px) {
+    .app-ui .content h1 { font-size: 24px; }
+    .app-ui .content h2 { font-size: 18px; }
+}
+@media print {
+    .app-ui .content table th, .app-ui .content table td { font-size: 10px; }
+}
