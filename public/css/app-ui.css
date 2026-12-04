@@ -124,3 +124,11 @@
     opacity: 1;
     color: var(--menu-muted);
 }
+
+/* Identitas publik yang sama pada beranda dan form registrasi. */
+.app-ui .navbar { height: auto; min-height: 88px; padding: 12px 8%; }
+.app-ui .public-brand { display: flex; align-items: center; gap: 12px; color: #123c69; text-decoration: none; }
+.app-ui .public-brand p { color: #6c7f95; margin-top: 3px; }
+@media (max-width: 650px) {
+    .app-ui .navbar { padding: 12px 6%; }
+}

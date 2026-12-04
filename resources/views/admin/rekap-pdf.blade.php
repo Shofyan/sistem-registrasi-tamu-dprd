@@ -94,6 +94,9 @@
     </div>
 
     <div class="info">
+        <strong>Periode:</strong>
+        {{ $periodeLabel ?? 'Semua Periode' }}
+        <br>
         <strong>Total Kunjungan:</strong>
         {{ $kunjungans->count() }} kunjungan
         <br>
@@ -124,7 +127,7 @@
                     <td>{{ $kunjungan->tamu->nama ?? '-' }}</td>
                     <td>{{ $kunjungan->tamu->instansi ?? '-' }}</td>
                     <td>{{ $kunjungan->tamu->no_hp ?? '-' }}</td>
-                    <td>{{ $kunjungan->tanggal ?? '-' }}</td>
+                    <td>{{ $kunjungan->tanggal ? \Carbon\Carbon::parse($kunjungan->tanggal)->format('d-m-Y') : '-' }}</td>
                     <td>{{ $kunjungan->jam_registrasi ?? '-' }}</td>
                     <td>{{ $kunjungan->keperluan ?? '-' }}</td>
                     <td>{{ $kunjungan->tujuan ?? '-' }}</td>
