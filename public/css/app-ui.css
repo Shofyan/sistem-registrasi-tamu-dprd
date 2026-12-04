@@ -106,3 +106,11 @@
 @media print {
     .app-ui .content table th, .app-ui .content table td { font-size: 10px; }
 }
+
+.app-ui .sidebar .line {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 25px 0;
+}
+.app-ui .sidebar-title, .app-ui .sidebar-subtitle { text-align: center; }
+.app-ui .sidebar-subtitle { margin-top: 5px; }
+.app-ui .sidebar .menu-title { margin: 0 12px 10px; }

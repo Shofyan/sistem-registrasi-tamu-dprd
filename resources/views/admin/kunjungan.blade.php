@@ -266,7 +266,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=5">
 </head>
 
 <body class="app-ui">
@@ -276,21 +276,28 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
+        <!-- LOGO DPRD KOTA BOGOR -->
         <img
             src="{{ asset('images/logo-dprd.jpg') }}"
             alt="Logo DPRD Kota Bogor"
             class="logo-image brand-logo"
         >
 
-        <h2>DPRD Kota Bogor</h2>
+        <div class="sidebar-title">
+            DPRD Kota Bogor
+        </div>
 
-        <p>Sistem Registrasi Tamu</p>
+        <div class="sidebar-subtitle">
+            Sistem Registrasi Tamu
+        </div>
+
+        <div class="line"></div>
+
+        <div class="menu-title">
+            Menu Utama
+        </div>
 
         <div class="menu">
-
-            <div class="menu-title">
-                MENU UTAMA
-            </div>
 
             <a href="{{ route('admin.dashboard') }}">
                 Dashboard
@@ -308,18 +315,28 @@
                 Dokumentasi
             </a>
 
-            <div class="menu-title">
-                SISTEM
-            </div>
+        </div>
 
-            <a href="{{ route('registrasi') }}">
+        <div class="menu-title" style="margin-top:25px;">
+            Sistem
+        </div>
+
+        <div class="menu">
+
+            <a href="{{ route('admin.registrasi') }}">
                 Halaman Registrasi
             </a>
 
-            <div class="logout">
+        </div>
+
+        <div class="logout">
+
+            <div class="menu">
+
                 <a href="{{ route('admin.logout') }}">
                     Keluar
                 </a>
+
             </div>
 
         </div>
