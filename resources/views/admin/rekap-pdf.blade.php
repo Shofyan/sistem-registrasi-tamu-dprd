@@ -87,6 +87,7 @@
 <body>
 
     <div class="header">
+        <img src="data:image/jpeg;base64,{{ base64_encode(file_get_contents(public_path('images/logo-dprd.jpg'))) }}" alt="Logo DPRD Kota Bogor" width="64" height="64" style="margin-bottom: 8px;">
         <h2>DEWAN PERWAKILAN RAKYAT DAERAH</h2>
         <h3>KOTA BOGOR</h3>
         <p>LAPORAN REKAPITULASI KUNJUNGAN TAMU</p>

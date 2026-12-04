@@ -39,14 +39,15 @@
         }
 
         .logo-image {
-            width: 85px;
-            height: 85px;
+            width: 72px;
+            height: 72px;
             object-fit: contain;
             background: white;
             border-radius: 50%;
             padding: 5px;
             display: block;
             margin: 0 auto 12px;
+            flex-shrink: 0;
         }
 
         .sidebar h2 {
@@ -265,9 +266,10 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=2">
 </head>
 
-<body>
+<body class="app-ui">
 
 <div class="layout">
 
@@ -275,9 +277,9 @@
     <aside class="sidebar">
 
         <img
-            src="{{ asset('images/logo-dprd.jfif') }}"
+            src="{{ asset('images/logo-dprd.jpg') }}"
             alt="Logo DPRD Kota Bogor"
-            class="logo-image"
+            class="logo-image brand-logo"
         >
 
         <h2>DPRD Kota Bogor</h2>

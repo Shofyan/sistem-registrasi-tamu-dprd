@@ -1,3 +1,54 @@
+# Menjalankan dengan Docker (lokal)
+
+Pastikan Docker Desktop aktif, lalu jalankan dari direktori proyek:
+
+```sh
+docker compose up -d --build
+docker compose exec app php artisan db:seed --force
+```
+
+Buka http://localhost:8000. Login admin di http://localhost:8000/admin/login:
+
+- Email: `admin@dprd.go.id`
+- Password: `admin123`
+
+Akun tersebut sudah ditentukan oleh controller aplikasi. Seeder menambahkan 3 tamu
+contoh beserta kunjungannya; menjalankan ulang seed tidak menggandakan data.
+Migrasi otomatis berjalan saat container aplikasi dimulai.
+
+### MinIO
+
+Docker Compose juga menjalankan MinIO dan otomatis membuat bucket `dokumentasi`.
+Image memakai mirror `dappros/minio` rilis `RELEASE.2025-09-07T16-13-09Z`,
+dikunci dengan digest karena registry upstream tidak dapat diakses.
+Upload, URL foto, dan penghapusan dokumentasi menggunakan disk S3 Laravel.
+
+- Console: http://localhost:9101
+- Username: `minioadmin`
+- Password: `minio_local_password`
+- Endpoint internal aplikasi: `http://minio:9000`
+- URL file di browser: `http://localhost:9100/dokumentasi/<path>`
+
+Bucket mengizinkan pembacaan publik untuk menampilkan foto; upload dan hapus
+memerlukan kredensial. Port MinIO hanya dibuka di localhost untuk pengembangan.
+Kredensial dapat diubah melalui `MINIO_ROOT_USER` dan `MINIO_ROOT_PASSWORD`;
+port melalui `MINIO_PORT` dan `MINIO_CONSOLE_PORT` saat menjalankan Compose.
+Di luar Docker, gunakan `FILESYSTEM_DISK=s3` dan isi variabel `AWS_*` di `.env`
+untuk menggunakan MinIO, atau `FILESYSTEM_DISK=public` untuk penyimpanan lokal.
+
+Data MySQL, MinIO, penyimpanan lokal, dan konfigurasi APP_KEY disimpan dalam volume Docker.
+Konfigurasi ini untuk pengembangan lokal. Untuk port lain gunakan
+`APP_PORT=8080 docker compose up -d`.
+
+```sh
+# Lihat status dan log
+docker compose ps
+docker compose logs -f app
+
+# Hentikan aplikasi, tetap simpan data
+docker compose down
+```
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
 
 <p align="center">

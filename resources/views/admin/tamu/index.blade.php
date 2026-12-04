@@ -38,17 +38,20 @@
         }
 
         .logo {
-            width: 56px;
-            height: 56px;
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            padding: 2px;
             border-radius: 50%;
             background: white;
             color: #174878;
-            display: flex;
+            display: block;
             align-items: center;
             justify-content: center;
             font-weight: bold;
             font-size: 20px;
             margin: 0 auto 15px;
+            flex-shrink: 0;
         }
 
         .sidebar h2 {
@@ -296,16 +299,17 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=2">
 </head>
 
-<body>
+<body class="app-ui">
 
 <div class="layout">
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
-        <div class="logo">DR</div>
+        <img src="{{ asset('images/logo-dprd.jpg') }}" alt="Logo DPRD Kota Bogor" class="logo brand-logo">
 
         <h2>DPRD Kota Bogor</h2>
         <div class="subtitle">Sistem Registrasi Tamu</div>

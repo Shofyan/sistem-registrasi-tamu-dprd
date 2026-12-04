@@ -39,14 +39,15 @@
 
         /* LOGO DPRD */
         .logo-image {
-            width: 85px;
-            height: 85px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
             background: white;
             object-fit: contain;
             padding: 5px;
             display: block;
             margin: 0 auto 15px;
+            flex-shrink: 0;
         }
 
         .sidebar-title {
@@ -283,9 +284,10 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=2">
 </head>
 
-<body>
+<body class="app-ui">
 
 <div class="layout">
 
@@ -294,9 +296,9 @@
 
         <!-- LOGO DPRD KOTA BOGOR -->
         <img
-            src="{{ asset('images/logo-dprd.jfif') }}"
+            src="{{ asset('images/logo-dprd.jpg') }}"
             alt="Logo DPRD Kota Bogor"
-            class="logo-image"
+            class="logo-image brand-logo"
         >
 
         <div class="sidebar-title">

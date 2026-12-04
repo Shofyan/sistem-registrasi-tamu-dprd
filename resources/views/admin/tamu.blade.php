@@ -47,14 +47,15 @@
 
         /* LOGO DPRD BULAT */
         .logo-image {
-            width: 85px;
-            height: 85px;
+            width: 72px;
+            height: 72px;
             object-fit: contain;
             background: white;
             padding: 5px;
             border-radius: 50%;
             display: block;
             margin: 0 auto 14px;
+            flex-shrink: 0;
         }
 
         .logo h2 {
@@ -225,9 +226,10 @@
         }
     </style>
 
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=2">
 </head>
 
-<body>
+<body class="app-ui">
 
 <div class="layout">
 
@@ -237,9 +239,9 @@
         <div class="logo">
 
             <img
-                src="{{ asset('images/logo-dprd.jfif') }}"
+                src="{{ asset('images/logo-dprd.jpg') }}"
                 alt="Logo DPRD Kota Bogor"
-                class="logo-image"
+                class="logo-image brand-logo"
             >
 
             <h2>DPRD Kota Bogor</h2>

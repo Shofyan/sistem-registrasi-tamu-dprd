@@ -38,8 +38,8 @@
         }
 
         .header img {
-            width: 82px;
-            height: 82px;
+            width: 64px;
+            height: 64px;
             object-fit: contain;
             background: white;
             border-radius: 12px;
@@ -341,17 +341,18 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=2">
 </head>
 
-<body>
+<body class="app-ui">
 
 <div class="container">
 
     <!-- HEADER DPRD -->
     <div class="header">
 
-        <img
-            src="{{ asset('images/logo-dprd.jfif') }}"
+        <img class="brand-logo"
+            src="{{ asset('images/logo-dprd.jpg') }}"
             alt="Logo DPRD Kota Bogor"
         >
 

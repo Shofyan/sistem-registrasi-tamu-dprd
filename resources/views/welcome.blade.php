@@ -47,11 +47,12 @@
         }
 
         .logo-image {
-            width: 45px;
-            height: 45px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             object-fit: contain;
             background: white;
+            flex-shrink: 0;
         }
 
         .brand-text h3 {
@@ -285,18 +286,19 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=2">
 </head>
 
-<body>
+<body class="app-ui">
 
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="brand">
 
             <img
-                src="{{ asset('images/logo-dprd.jfif') }}"
+                src="{{ asset('images/logo-dprd.jpg') }}"
                 alt="Logo DPRD Kota Bogor"
-                class="logo-image"
+                class="logo-image brand-logo"
             >
 
             <div class="brand-text">

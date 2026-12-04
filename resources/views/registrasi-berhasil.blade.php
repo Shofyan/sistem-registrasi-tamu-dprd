@@ -119,11 +119,13 @@
             background: #0c2d50;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=2">
 </head>
 
-<body>
+<body class="app-ui">
 
 <div class="card">
+    <img class="brand-logo" src="{{ asset('images/logo-dprd.jpg') }}" alt="Logo DPRD Kota Bogor"  style="margin: 0 auto 20px;">
 
     <div class="success">
         ✓

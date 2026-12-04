@@ -1,0 +1,51 @@
+/* Ukuran bersama untuk seluruh halaman aplikasi. */
+:root {
+    --logo-size: 64px;
+    --text-base: 14px;
+    --text-small: 12px;
+    --text-title: 28px;
+    --text-section: 20px;
+}
+.app-ui { font-family: Arial, Helvetica, sans-serif; font-size: var(--text-base); line-height: 1.5; }
+.app-ui .brand-logo {
+    display: block;
+    width: var(--logo-size);
+    height: var(--logo-size);
+    min-width: var(--logo-size);
+    max-width: var(--logo-size);
+    flex: 0 0 var(--logo-size);
+    object-fit: contain;
+    box-sizing: border-box;
+    padding: 4px;
+    background: white;
+    border-radius: 50%;
+}
+.app-ui h1 { font-size: var(--text-title); line-height: 1.25; }
+.app-ui h2 { font-size: var(--text-section); line-height: 1.35; }
+.app-ui h3 { font-size: 16px; line-height: 1.4; }
+.app-ui .sidebar h2, .app-ui .logo h2 { font-size: 18px; }
+.app-ui .brand h3, .app-ui .brand-text h3 { font-size: 16px; }
+.app-ui .brand p, .app-ui .brand-text p,
+.app-ui .sidebar .subtitle, .app-ui .sidebar .logo p,
+.app-ui .menu-title, .app-ui .menu-label { font-size: var(--text-small); }
+.app-ui p, .app-ui .description, .app-ui .subtitle,
+.app-ui label, .app-ui .menu, .app-ui .menu a,
+.app-ui .sidebar a, .app-ui .row,
+.app-ui input, .app-ui select, .app-ui textarea,
+.app-ui button, .app-ui .btn, .app-ui table th, .app-ui table td {
+    font-family: inherit;
+    font-size: var(--text-base);
+    line-height: 1.5;
+}
+.app-ui input, .app-ui select, .app-ui textarea { min-height: 44px; }
+.app-ui small, .app-ui .hint, .app-ui .help-text { font-size: var(--text-small); }
+@media (max-width: 650px) {
+    .app-ui h1 { font-size: 24px; }
+    .app-ui h2 { font-size: 18px; }
+    /* Menghindari zoom otomatis saat mengisi form di perangkat seluler. */
+    .app-ui input, .app-ui select, .app-ui textarea { font-size: 16px; }
+}
+@media print {
+    .app-ui { font-size: 11px; }
+    .app-ui table th, .app-ui table td { font-size: 10px; }
+}

@@ -23,9 +23,9 @@ class AdminDokumentasiController extends Controller
             ->latest()
             ->get();
 
-        // Menampilkan foto dari penyimpanan lokal
+        // Menampilkan foto dari disk penyimpanan yang dikonfigurasi
         foreach ($dokumentasis as $dokumentasi) {
-            $dokumentasi->foto_url = Storage::disk('public')
+            $dokumentasi->foto_url = Storage::disk()
                 ->url($dokumentasi->foto);
         }
 
@@ -53,10 +53,9 @@ class AdminDokumentasiController extends Controller
             'foto.max' => 'Ukuran foto maksimal 5 MB.',
         ]);
 
-        // Upload foto ke penyimpanan lokal
+        // Upload foto ke disk penyimpanan yang dikonfigurasi
         $path = $request->file('foto')->store(
-            'dokumentasi',
-            'public'
+            'dokumentasi'
         );
 
         if (!$path) {
@@ -75,7 +74,7 @@ class AdminDokumentasiController extends Controller
             ]);
         } catch (\Throwable $e) {
             // Menghapus foto jika penyimpanan database gagal
-            Storage::disk('public')->delete($path);
+            Storage::disk()->delete($path);
 
             throw $e;
         }
@@ -92,9 +91,9 @@ class AdminDokumentasiController extends Controller
     {
         $dokumentasi = Dokumentasi::findOrFail($id);
 
-        // Menghapus foto dari penyimpanan lokal
+        // Menghapus foto dari disk penyimpanan yang dikonfigurasi
         if ($dokumentasi->foto) {
-            Storage::disk('public')->delete($dokumentasi->foto);
+            Storage::disk()->delete($dokumentasi->foto);
         }
 
         // Menghapus data dokumentasi dari database
