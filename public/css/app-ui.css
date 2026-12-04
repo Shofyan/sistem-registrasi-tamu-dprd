@@ -49,3 +49,38 @@
     .app-ui { font-size: 11px; }
     .app-ui table th, .app-ui table td { font-size: 10px; }
 }
+
+/* Palet navigasi yang sama untuk seluruh sidebar admin. */
+:root {
+    --menu-blue: #174878;
+    --menu-hover: #235d92;
+    --menu-text: #ffffff;
+    --menu-muted: #c5d8eb;
+}
+.app-ui .sidebar {
+    background: var(--menu-blue);
+    color: var(--menu-text);
+}
+.app-ui .sidebar a {
+    color: var(--menu-text);
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+.app-ui .sidebar a:hover,
+.app-ui .sidebar a:focus-visible {
+    background: var(--menu-hover);
+    color: var(--menu-text);
+}
+.app-ui .sidebar a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+.app-ui .sidebar a.active,
+.app-ui .sidebar a.active:hover,
+.app-ui .sidebar a.active:focus-visible {
+    background: white;
+    color: var(--menu-blue);
+    font-weight: bold;
+}
+.app-ui .sidebar .menu-title,
+.app-ui .sidebar .menu-label { color: var(--menu-muted); }

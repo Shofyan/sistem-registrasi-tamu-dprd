@@ -284,7 +284,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/app-ui.css') }}?v=3">
 </head>
 
 <body class="app-ui">
